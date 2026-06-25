@@ -1,0 +1,126 @@
+#NEXUS
+begin taxa;
+	dimensions ntax=24;
+	taxlabels
+	Abrus_precatorius[&!color=#ff66ff]
+	Alpinia_japonica[&!color=#ff66ff]
+	Astragalus_membranaceus[&!color=#ff66ff]
+	Clianthus_puniceus[&!color=#ff66ff]
+	Coleocephalocereus_fluminensis[&!color=#ff66ff]
+	Copiapoa_longispina[&!color=#ff66ff]
+	Crotalaria_cunninghamii[&!color=#ff66ff]
+	Curcuma_longa[&!color=#ff66ff]
+	Dalbergia_hainanensis[&!color=#ff66ff]
+	Dalbergia_oligophylla[&!color=#ff66ff]
+	Elettaria_cardamomum[&!color=#ff66ff]
+	Melocactus_conoideus[&!color=#008080]
+	Mentha_spicata[&!color=#ff66ff]
+	Micranthocereus_albicephalus[&!color=#ff66ff]
+	Nepenthes_dubia[&!color=#008080]
+	Origanum_vulgare[&!color=#ff66ff]
+	Paphiopedilum_emersonii[&!color=#ff66ff]
+	Pilosocereus_diersianus[&!color=#ff66ff]
+	Pterocarpus_santalinus_isolate[&!color=#008080]
+	Rhipsalis_pentaptera[&!color=#ff66ff]
+	Rosmarinus_officinalis[&!color=#ff66ff]
+	Vatica_bantamensis[&!color=#008080]
+	Vitex_parviflora[&!color=#ff66ff]
+	Zingiber_officinale[&!color=#008080]
+;
+end;
+
+begin trees;
+	tree tree_1 = [&R] (((Nepenthes_dubia[&!color=#6666ff]:2.345397,Vatica_bantamensis[&!color=#6666ff]:3.948938)[&!color=#408000]:2.519107,Pterocarpus_santalinus_isolate[&!color=#408000]:1.0E-6)[&!color=#ff8000]:4.939989,Melocactus_conoideus[&!color=#ff8000]:1.879442,((Rhipsalis_pentaptera[&!color=#ffcc33]:1.0E-6,((((Mentha_spicata[&!color=#004080]:4.439315,Alpinia_japonica[&!color=#004080]:1.0E-6)[&!color=#ff3366]:2.750628,((Vitex_parviflora[&!color=#ff8000]:0.98179,((((Coleocephalocereus_fluminensis[&!color=#ff6666]:0.990741,Micranthocereus_albicephalus[&!color=#ff6666]:5.872215)[&!color=#66ff66]:10.849266,Origanum_vulgare[&!color=#66ff66]:0.145438)[&!color=#ffff00]:5.937703,Copiapoa_longispina[&!color=#ffff00]:1.0E-6)[&!color=#66ffcc]:2.798902,((Crotalaria_cunninghamii[&!color=#400080]:1.0E-6,Rosmarinus_officinalis[&!color=#400080]:0.020399)[&!color=#ffcc66]:0.020159,Curcuma_longa[&!color=#ffcc66]:1.0E-6)[&!color=#66ffcc]:0.344041)[&!color=#ff8000]:5.651906)[&!color=#993333]:6.573836,(((Dalbergia_hainanensis[&!color=#db6b7e]:1.0E-6,Dalbergia_oligophylla[&!color=#db6b7e]:5.991103)[&!color=#7769b3]:11.670049,Elettaria_cardamomum[&!color=#7769b3]:1.0E-6)[&!hilight={3,0.0,#ff9566},!color=#b38956]:8.075437,((Pilosocereus_diersianus[&!color=#808000]:4.876676,Abrus_precatorius[&!color=#808000]:1.0E-6)[&!color=#008080]:6.175647,Paphiopedilum_emersonii[&!color=#008080]:1.0E-6)[&!hilight={3,0.0,#ff9566},!color=#b38956]:1.0E-6)[&!color=#993333]:1.0E-6)[&!color=#ff3366]:7.597303)[&!color=#0033cc]:1.557146,Astragalus_membranaceus[&!color=#0033cc]:9.346816)[&!color=#00ff33]:0.019575,Clianthus_puniceus[&!color=#00ff33]:1.0E-6)[&!color=#ffcc33]:13.494621)[&!color=#ffcccc]:3.034183,Zingiber_officinale[&!color=#ff0080]:4.882672)[&!color=#ffcccc]:1.909048);
+end;
+
+begin figtree;
+	set appearance.backgroundColorAttribute="Default";
+	set appearance.backgroundColour=#ffffff;
+	set appearance.branchColorAttribute="User selection";
+	set appearance.branchColorGradient=false;
+	set appearance.branchLineWidth=2.0;
+	set appearance.branchMinLineWidth=0.0;
+	set appearance.branchWidthAttribute="Fixed";
+	set appearance.foregroundColour=#000000;
+	set appearance.hilightingGradient=false;
+	set appearance.selectionColour=#2d3680;
+	set branchLabels.colorAttribute="User selection";
+	set branchLabels.displayAttribute="Branch times";
+	set branchLabels.fontName="sansserif";
+	set branchLabels.fontSize=8;
+	set branchLabels.fontStyle=0;
+	set branchLabels.isShown=true;
+	set branchLabels.significantDigits=4;
+	set layout.expansion=0;
+	set layout.layoutType="RECTILINEAR";
+	set layout.zoom=0;
+	set legend.attribute=null;
+	set legend.fontSize=10.0;
+	set legend.isShown=false;
+	set legend.significantDigits=4;
+	set nodeBars.barWidth=4.0;
+	set nodeBars.displayAttribute=null;
+	set nodeBars.isShown=false;
+	set nodeLabels.colorAttribute="User selection";
+	set nodeLabels.displayAttribute="Node heights (raw)";
+	set nodeLabels.fontName="sansserif";
+	set nodeLabels.fontSize=8;
+	set nodeLabels.fontStyle=0;
+	set nodeLabels.isShown=true;
+	set nodeLabels.significantDigits=4;
+	set nodeShapeExternal.colourAttribute="User selection";
+	set nodeShapeExternal.isShown=true;
+	set nodeShapeExternal.minSize=10.0;
+	set nodeShapeExternal.scaleType=Width;
+	set nodeShapeExternal.shapeType=Circle;
+	set nodeShapeExternal.size=4.0;
+	set nodeShapeExternal.sizeAttribute="Fixed";
+	set nodeShapeInternal.colourAttribute="User selection";
+	set nodeShapeInternal.isShown=true;
+	set nodeShapeInternal.minSize=10.0;
+	set nodeShapeInternal.scaleType=Width;
+	set nodeShapeInternal.shapeType=Circle;
+	set nodeShapeInternal.size=4.0;
+	set nodeShapeInternal.sizeAttribute="Fixed";
+	set polarLayout.alignTipLabels=false;
+	set polarLayout.angularRange=0;
+	set polarLayout.rootAngle=0;
+	set polarLayout.rootLength=100;
+	set polarLayout.showRoot=true;
+	set radialLayout.spread=0.0;
+	set rectilinearLayout.alignTipLabels=false;
+	set rectilinearLayout.curvature=0;
+	set rectilinearLayout.rootLength=0;
+	set scale.offsetAge=0.0;
+	set scale.rootAge=1.0;
+	set scale.scaleFactor=1.0;
+	set scale.scaleRoot=true;
+	set scaleAxis.automaticScale=true;
+	set scaleAxis.fontSize=8.0;
+	set scaleAxis.isShown=false;
+	set scaleAxis.lineWidth=1.0;
+	set scaleAxis.majorTicks=10.0;
+	set scaleAxis.minorTicks=5.0;
+	set scaleAxis.origin=0.0;
+	set scaleAxis.reverseAxis=false;
+	set scaleAxis.showGrid=true;
+	set scaleBar.automaticScale=true;
+	set scaleBar.fontSize=10.0;
+	set scaleBar.isShown=true;
+	set scaleBar.lineWidth=1.0;
+	set scaleBar.scaleRange=0.0;
+	set tipLabels.colorAttribute="User selection";
+	set tipLabels.displayAttribute="Names";
+	set tipLabels.fontName="sansserif";
+	set tipLabels.fontSize=13;
+	set tipLabels.fontStyle=0;
+	set tipLabels.isShown=true;
+	set tipLabels.significantDigits=2;
+	set trees.order=true;
+	set trees.orderType="decreasing";
+	set trees.rooting=true;
+	set trees.rootingType="User Selection";
+	set trees.transform=true;
+	set trees.transformType="proportional";
+end;
+
