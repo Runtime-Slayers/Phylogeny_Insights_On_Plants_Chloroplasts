@@ -1,125 +1,138 @@
 # Phylogeny Insights on Plants Chloroplasts
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Python 3.8+](https://img.shields.io/badge/python-3.8+-blue.svg)](https://www.python.org/downloads/)
+[![Python 3.11+](https://img.shields.io/badge/python-3.11+-blue.svg)](https://www.python.org/downloads/)
 [![Bioinformatics](https://img.shields.io/badge/bioinformatics-phylogeny-green.svg)]()
+[![RAxML-NG](https://img.shields.io/badge/phylogenetics-RAxML--NG-orange.svg)]()
 
-This repository contains the codebase, datasets, alignments, and results for a comparative phylogenetic study of plant chloroplast genomes. The project implements two primary methods for phylogenetic reconstruction and comparative analysis:
-1. **Phylogenetic Tree Reconstruction:** Employs Maximum Likelihood (ML) tree searches using **RAxML-NG** under multiple evolutionary substitution models (`GTR+G`, `GTR+G+I`, and `SYM+G`).
-2. **Alignment-Free Sequence Analysis:** Implements **Chaos Game Representation (CGR)** of DNA sequences combined with cosine similarity matrices, as well as machine learning algorithms (Supervised Random Forest, Unsupervised KMeans, and Agglomerative Clustering) to analyze chloroplast barcode relationships.
+A professional bioinformatics and machine learning pipeline for reconstructing and analyzing plant chloroplast genome phylogeny. This repository integrates Maximum Likelihood (ML) molecular phylogenetics using **RAxML-NG** with alignment-free **Chaos Game Representation (CGR)** sequence analysis and machine learning clustering models.
 
 ---
 
-## Repository Structure
+## 🧬 Project Overview & Workflow
 
-The files in this repository are structured as follows:
+Chloroplast genomes (plastomes) provide critical evolutionary markers due to their conserved structure and uniparental inheritance in most plants. This project comparative-analyzes plant relationships by aligning conserved chloroplast marker sequences and generating alignment-free digital signatures (CGR) to uncover species-to-family groupings.
+
+```mermaid
+graph TD
+    A[Chloroplast FASTA Genomes] --> B[Sequence Preprocessing & Alignments]
+    A --> C[Alignment-Free CGR Mapping]
+    
+    B --> D[PHYLIP MSA Files]
+    C --> E[2D CGR Frequency Matrices]
+    
+    D --> F[RAxML-NG ML Tree Search]
+    E --> G[Cosine Similarity Heatmaps]
+    E --> H[ML Clustering & Classification]
+    
+    F --> I[Trees: GTR+G, GTR+G+I, SYM+G]
+    H --> J[KMeans, Hierarchical & RF Metrics]
+    H --> K[Phylogenetic Network Map]
+    
+    style A fill:#f9f,stroke:#333,stroke-width:2px
+    style I fill:#bbf,stroke:#333,stroke-width:2px
+    style G fill:#dfd,stroke:#333,stroke-width:2px
+    style J fill:#dfd,stroke:#333,stroke-width:2px
+```
+
+---
+
+## 📂 Repository Directory Layout
 
 ```
-├── .gitignore                   # Ignore OS caches, temporary clone files, and manuscript drafts
+├── .gitignore                   # Ignores OS metadata, local caches, and manuscript PDF/word files
 ├── LICENSE                      # MIT License
-├── README.md                    # Comprehensive project documentation
-├── requirements.txt             # Python libraries needed to run the scripts
+├── README.md                    # Core project documentation
+├── requirements.txt             # Pinpoint python library dependencies
 ├── data/
 │   ├── fasta_sequences/         # Sub-dataset of 25 chloroplast FASTA sequences
-│   ├── final_review_fasta/      # Full dataset of 100 chloroplast FASTA sequences
-│   └── alignments/              # Multiple sequence alignments in PHYLIP format (.phy)
+│   ├── final_review_fasta/      # Full review dataset of 100 chloroplast FASTA sequences
+│   └── alignments/              # Multiple Sequence Alignments (MSA) in PHYLIP format (.phy)
 ├── src/
-│   ├── cgr_analysis.py          # Chaos Game Representation matrix & similarity heatmap generator
-│   └── ml_classification.py     # Supervised Classification & Unsupervised Clustering script
+│   ├── cgr_analysis.py          # Script generating 2D CGRs, similarity matrices, and heatmaps
+│   └── ml_classification.py     # Supervised Random Forest & Unsupervised KMeans/Agglomerative models
 ├── scripts/
-│   └── run_raxml.sh             # Shell script executing maximum likelihood searches using RAxML-NG
+│   └── run_raxml.sh             # Shell script executing tree searches under three evolutionary models
 ├── results/
-│   ├── trees/                   # Reconstructed phylogenetic trees (GTR+G, GTR+G+I, SYM+G)
-│   ├── cgr_outputs/             # Generated CGR density plots and cosine similarity matrix heatmap
-│   ├── ml_outputs/              # Clustering network maps and metric logs
-│   └── raxml_outputs/           # Raw outputs from RAxML-NG run iterations
+│   ├── trees/                   # Generated phylogenetic tree plots (.png, .jpeg)
+│   ├── cgr_outputs/             # CGR density images and cosine similarity heatmaps
+│   ├── ml_outputs/              # Classification metrics and spring-layout network diagrams
+│   └── raxml_outputs/           # Raw logs, best trees, and checkpoints from RAxML-NG runs
 └── docs/
-    ├── ethics/                  # Case studies and patent reviews
+    ├── ethics/                  # Plant patent case studies and ethical parameters
     ├── species_usage/           # Documentation listing selected plant species and families
-    └── notebooks_and_logs/      # PDF prints of original Colab notebooks and terminal outputs
+    └── notebooks_and_logs/      # PDF exports of terminal run logs and Colab files
 ```
 
 ---
 
-## Prerequisites & Installation
+## 🛠️ Installation & Setup
 
-### 1. External Tools (RAxML-NG)
-To perform Maximum Likelihood tree searches, you must have `raxml-ng` installed.
-- **On macOS (Apple Silicon M-series/Intel):**
-  Using Homebrew is recommended:
+### 1. RAxML-NG Installation
+To execute the tree searches, download the Maximum Likelihood tool **RAxML-NG**:
+* **macOS (Apple Silicon M-series/Intel)** via Homebrew:
   ```bash
   brew install raxml-ng
   ```
-- **On Linux / WSL:**
-  You can download the pre-compiled binary or install via Conda (Bioconda channel):
+* **Linux / WSL** via Conda:
   ```bash
   conda install -c bioconda raxml-ng
   ```
 
-### 2. Python Environment & Libraries
-Set up a clean virtual environment and install the required dependencies:
+### 2. Python Packages Installation
+Set up a clean virtual environment and install the pinned dependencies:
 ```bash
-# Create a conda or venv environment
-conda create -n phylo_env python=3.11 -y
-conda activate phylo_env
-
-# Install python packages
+conda create -n chloroplast_env python=3.11 -y
+conda activate chloroplast_env
 pip install -r requirements.txt
 ```
 
 ---
 
-## Usage Instructions
+## 💻 Script Usage
 
-### 1. Chaos Game Representation (CGR) Analysis
-This script processes DNA sequences in FASTA format, generates continuous coordinate mappings for nucleotides (`A`, `T`, `G`, `C`), creates 2D frequency images, computes pairwise cosine similarities, and saves the similarity heatmap.
-
+### 1. Chaos Game Representation & Cosine Similarity
+Processes chloroplast sequences, transforms them into 2D fractal density grids, and calculates pairwise cosine similarity metrics.
 ```bash
-python3 src/cgr_analysis.py --data-dir data/fasta_sequences --out-dir results/cgr_outputs --grid-size 1000
+python3 src/cgr_analysis.py \
+    --data-dir data/fasta_sequences \
+    --out-dir results/cgr_outputs \
+    --grid-size 1000
 ```
-**Outputs Generated:**
-- `results/cgr_outputs/cgr_<species>.png`: Continuous CGR matrix density plot for each species.
-- `results/cgr_outputs/cgr_similarity_heatmap.png`: High-resolution cosine similarity heatmap.
-- `results/cgr_outputs/similarity_matrix.csv`: Raw pairwise similarity CSV.
+* **Key Output:** `results/cgr_outputs/cgr_similarity_heatmap.png` — similarity heatmap for digital sequence profiles.
+* **Metadata Output:** `results/cgr_outputs/similarity_matrix.csv` — raw similarity coordinates.
 
-### 2. Machine Learning Clustering & Classification
-This script pads DNA barcode sequences to a uniform length, performs supervised and unsupervised learning, and visualizes the relationships as a network map:
-
+### 2. Machine Learning Classification & Clustering
+Converts sequences to one-hot numeric markers, runs supervised Random Forest classification alongside unsupervised KMeans and Hierarchical/Agglomerative Clustering.
 ```bash
-python3 src/ml_classification.py --data-dir data/fasta_sequences --out-dir results/ml_outputs --n-clusters 5
+python3 src/ml_classification.py \
+    --data-dir data/fasta_sequences \
+    --out-dir results/ml_outputs \
+    --n-clusters 5
 ```
-**Outputs Generated:**
-- Evaluates classification scores (Precision, Recall, F1) for Random Forest, KMeans, and Agglomerative Clustering.
-- `results/ml_outputs/phylogeny_network_map.png`: A network graph where nodes representing species are grouped and colored based on cluster alignment.
+* **Key Output:** `results/ml_outputs/phylogeny_network_map.png` — network diagram colored by sequence cluster.
+* **Terminal output** reports F1-score, Precision, and Recall validation benchmarks.
 
-### 3. Maximum Likelihood Tree Generation (RAxML-NG)
-You can run maximum likelihood phylogenetic tree reconstructions using the command templates compiled in the bash script:
-
+### 3. Tree Reconstruction Execution
+Performs phylogenetic searches using Maximum Likelihood over multiple core threads:
 ```bash
 bash scripts/run_raxml.sh
 ```
-This script runs three different evolutionary models (`GTR+G`, `GTR+G+I`, `SYM+G`) on the primary alignment `data/alignments/FinalReview_Phylip.phy` and outputs files directly into `results/raxml_outputs/`.
 
 ---
 
-## Methods Summary
+## 🔬 Evolutionary Substitution Models Used
 
-### 1. Evolutionary Substitution Models
-Substitution models describe the rate at which different nucleotides replace each other over evolutionary time:
-* **GTR+G (General Time Reversible + Gamma):** Allows for variable rates of substitutions between all base pairs and models rate heterogeneity across sites using a Gamma distribution.
-* **GTR+G+I (General Time Reversible + Gamma + Invariant Sites):** Adds a proportion of evolutionary static (invariant) sites to the GTR+G model.
-* **SYM+G (Symmetrical model + Gamma):** Restricts base frequencies to be equal ($A=T=G=C=0.25$) but maintains symmetric substitution rates between bases.
-
-### 2. Chaos Game Representation (CGR)
-CGR is an alignment-free method that plots DNA sequences in a square space where the vertices correspond to the four nucleotides. Beginning at the center, each step moves halfway towards the vertex representing the next nucleotide in the sequence. The resulting density of points provides a unique visual signature of the sequence's composition.
+| Evolutionary Model | Parameters Description | Focus Area |
+| :--- | :--- | :--- |
+| **GTR + G** | General Time Reversible substitution matrix + Gamma rate heterogeneity | Standard nucleotide variation across sites |
+| **GTR + G + I** | GTR + Gamma + Proportion of invariant (evolutionary static) sites | Sequence sets containing highly conserved core regions |
+| **SYM + G** | Symmetrical model (equal base frequencies) + Gamma rate heterogeneity | Balanced-frequency chloroplast barcode regions |
 
 ---
 
-## License
+## 📄 Licensing & Open Source Contributions
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details. All code, datasets, and visualizations are freely available for academic use and open contributions.
+This project is licensed under the **MIT License** — feel free to modify, extend, and collaborate on this codebase. 
 
----
-
-## Notes on Exclusions
-Per project configurations, all presentation slides, PPT files, and manuscript drafts (e.g., `Report_Final_biology.pdf`, `Final PPT & Report_Matter/`) have been excluded from this public repository using git tracking rules. They are kept locally in the workspace but ignored in upstream commits.
+*Note: Manuscript drafts, presentation slides (`.pptx`), and biological report PDFs (`Report_Final_biology.pdf`) are explicitly excluded from tracking in this repository per directory rules.*
