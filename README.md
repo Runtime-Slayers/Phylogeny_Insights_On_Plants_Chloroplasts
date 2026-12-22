@@ -1,5 +1,23 @@
 # Phylogeny Insights on Plants Chloroplasts
 
+<!-- STANDARDS_BADGES_START -->
+[![CI](https://github.com/Runtime-Slayers/Phylogeny_Insights_On_Plants_Chloroplasts/actions/workflows/ci.yml/badge.svg)](https://github.com/Runtime-Slayers/Phylogeny_Insights_On_Plants_Chloroplasts/actions/workflows/ci.yml)
+[![CodeQL](https://github.com/Runtime-Slayers/Phylogeny_Insights_On_Plants_Chloroplasts/actions/workflows/codeql.yml/badge.svg)](https://github.com/Runtime-Slayers/Phylogeny_Insights_On_Plants_Chloroplasts/actions/workflows/codeql.yml)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/Runtime-Slayers/Phylogeny_Insights_On_Plants_Chloroplasts/badge)](https://scorecard.dev/viewer/?uri=github.com/Runtime-Slayers/Phylogeny_Insights_On_Plants_Chloroplasts)
+[![fair-software.eu (3/5)](https://img.shields.io/badge/fair--software.eu-%E2%97%8F%20%20%E2%97%8F%20%20%E2%97%8B%20%20%E2%97%8F%20%20%E2%97%8B-yellow)](https://fair-software.eu)
+[![REUSE status](https://api.reuse.software/badge/github.com/Runtime-Slayers/Phylogeny_Insights_On_Plants_Chloroplasts)](https://api.reuse.software/info/github.com/Runtime-Slayers/Phylogeny_Insights_On_Plants_Chloroplasts)
+[![codecov](https://codecov.io/gh/Runtime-Slayers/Phylogeny_Insights_On_Plants_Chloroplasts/graph/badge.svg)](https://codecov.io/gh/Runtime-Slayers/Phylogeny_Insights_On_Plants_Chloroplasts)
+[![Ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json)](https://github.com/astral-sh/ruff)
+<!-- ZENODO_DOI_BADGE -->
+<!-- SWHID_BADGE -->
+<!-- RRID_BADGE -->
+<!-- BIOTOOLS_BADGE -->
+<!-- OSF_BADGE -->
+<!-- OPENSSF_BEST_PRACTICES_BADGE -->
+<!-- READTHEDOCS_BADGE -->
+<!-- PREPRINT_OR_JOSS_BADGE -->
+<!-- STANDARDS_BADGES_END -->
+
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11+-blue.svg)](https://www.python.org/downloads/)
 [![Bioinformatics](https://img.shields.io/badge/bioinformatics-phylogeny-green.svg)]()

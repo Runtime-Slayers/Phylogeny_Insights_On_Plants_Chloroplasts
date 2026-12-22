@@ -1,0 +1,32 @@
+{
+  "@context": "https://doi.org/10.5063/schema/codemeta-2.0",
+  "@type": "SoftwareSourceCode",
+  "name": "Phylogeny Insights on Plants Chloroplasts",
+  "description": "Contains 100 different plants chloroplasts. These plants are of no normal, They were close to extinction or already registered in redbook.",
+  "codeRepository": "https://github.com/Runtime-Slayers/Phylogeny_Insights_On_Plants_Chloroplasts",
+  "issueTracker": "https://github.com/Runtime-Slayers/Phylogeny_Insights_On_Plants_Chloroplasts/issues",
+  "version": "1.0.0",
+  "dateModified": "2026-12-22",
+  "dateCreated": "2026-12-22",
+  "author": [
+    {
+      "@type": "Person",
+      "@id": "https://orcid.org/0009-0006-4010-050X",
+      "givenName": "Saran",
+      "familyName": "Boddu",
+      "affiliation": {
+        "@type": "Organization",
+        "name": "Amrita School of Artificial Intelligence, Amrita Vishwa Vidyapeetham, Coimbatore"
+      }
+    },
+    {
+      "@type": "Person",
+      "name": "Runtime Slayers"
+    }
+  ],
+  "license": "https://spdx.org/licenses/MIT",
+  "programmingLanguage": "Python",
+  "keywords": [
+    "phylogeny-insights-on-plants-chloroplasts"
+  ]
+}

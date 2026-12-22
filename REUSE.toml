@@ -1,0 +1,10 @@
+version = 1
+SPDX-PackageName = "Phylogeny_Insights_On_Plants_Chloroplasts"
+SPDX-PackageSupplier = "Runtime-Slayers (https://github.com/Runtime-Slayers/Phylogeny_Insights_On_Plants_Chloroplasts)"
+SPDX-PackageDownloadLocation = "https://github.com/Runtime-Slayers/Phylogeny_Insights_On_Plants_Chloroplasts"
+
+[[annotations]]
+path = "**"
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2026 Boddu Saran / Runtime-Slayers"
+SPDX-License-Identifier = "MIT"
